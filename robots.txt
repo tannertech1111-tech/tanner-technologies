@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /p/
+Disallow: /thanks/
+Sitemap: https://tannertech1111-tech.github.io/tanner-technologies/sitemap.xml
