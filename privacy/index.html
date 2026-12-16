@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Privacy policy | Tanner Technologies</title><meta name="description" content="Privacy policy"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Tanner Technologies"><meta property="og:title" content="Privacy policy | Tanner Technologies"><meta property="og:description" content="Privacy policy"><meta name="theme-color" content="#123a2e"><meta name="axo-version" content="v13"><link rel="icon" href="/tanner-technologies/icon-192.png"><link rel="apple-touch-icon" href="/tanner-technologies/icon-192.png"><link rel="manifest" href="/tanner-technologies/manifest.webmanifest"><link rel="preload" href="/tanner-technologies/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="https://tannertech1111-tech.github.io/tanner-technologies/privacy/"><meta property="og:url" content="https://tannertech1111-tech.github.io/tanner-technologies/privacy/"><meta property="og:image" content="https://tannertech1111-tech.github.io/tanner-technologies/og.png"><meta name="twitter:card" content="summary_large_image"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Privacy policy | Tanner Technologies</title><meta name="description" content="Privacy policy"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Tanner Technologies"><meta property="og:title" content="Privacy policy | Tanner Technologies"><meta property="og:description" content="Privacy policy"><meta name="theme-color" content="#123a2e"><meta name="axo-version" content="v15"><link rel="icon" href="/tanner-technologies/icon-192.png"><link rel="apple-touch-icon" href="/tanner-technologies/icon-192.png"><link rel="manifest" href="/tanner-technologies/manifest.webmanifest"><link rel="preload" href="/tanner-technologies/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="https://tannertech1111-tech.github.io/tanner-technologies/privacy/"><meta property="og:url" content="https://tannertech1111-tech.github.io/tanner-technologies/privacy/"><meta property="og:image" content="https://tannertech1111-tech.github.io/tanner-technologies/og.png"><meta name="twitter:card" content="summary_large_image"><style>
 @font-face{font-family:Archivo;src:url(/tanner-technologies/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:'Public Sans';src:url(/tanner-technologies/fonts/public-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Public Sans';src:url(/tanner-technologies/fonts/public-sans-700.woff2) format('woff2');font-weight:600 700;font-display:swap}
@@ -105,7 +105,14 @@ form.f{display:grid;gap:14px;background:var(--card);border-radius:22px;padding:2
 .f label{display:grid;gap:6px;font-weight:700}.f input,.f select,.f textarea{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px}
 .f .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f .hp{position:absolute;left:-9999px}
 .f input[type=radio],.f input[type=checkbox]{min-height:0;padding:0;width:20px;height:20px;accent-color:var(--green)}
-.quiz{display:flex;flex-wrap:wrap;gap:10px}.quiz label{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
+.quiz{display:flex;flex-wrap:wrap;gap:10px}
+.quiz label{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}
+.quiz label.on,.quiz label:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
+.btn,.dock a,.ind,.browser,summary{-webkit-tap-highlight-color:rgba(255,201,40,.35)}
+.btn:active,.dock a:active{filter:brightness(.9)}
+form.f.flash{animation:flash 1.2s ease}@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,201,40,0)}30%{box-shadow:0 0 0 8px rgba(255,201,40,.9)}}
+.fstatus{display:none;border-radius:14px;padding:14px 16px;font-weight:700}.fstatus.ok{display:block;background:#d6f5ea;color:#0f5132}
+.fstatus.err{display:block;background:#ffe3dc;color:#7a1f0f}.fstatus a{color:inherit}.quiz label{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
 .cta{background:var(--yellow);color:var(--green);position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--coral);right:-120px;top:-120px}
 .cta::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--sky);right:180px;bottom:-90px}
@@ -177,6 +184,22 @@ if(ex){ex.addEventListener('click',function(e){if(e.target===ex||e.target.hasAtt
 var calc=document.getElementById('calc');if(calc){var base=+calc.dataset.base,o=calc.querySelector('output');
  var upd=function(){var s=base;calc.querySelectorAll('input:checked').forEach(function(c){s+=+c.value});o.textContent='$'+s.toLocaleString()};
  calc.addEventListener('change',upd);upd()}
+document.querySelectorAll('.quiz').forEach(function(g){var sync=function(){g.querySelectorAll('label').forEach(function(l){var i=l.querySelector('input');l.classList.toggle('on',!!(i&&i.checked))})};g.addEventListener('change',sync);sync()});
+document.querySelectorAll('a[href$="#contact"]').forEach(function(a){a.addEventListener('click',function(e){var f=document.querySelector('#contact form.f');if(!f)return;e.preventDefault();
+ f.scrollIntoView({behavior:'smooth',block:'start'});f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');
+ setTimeout(function(){var i=f.querySelector('input:not([type=hidden]):not(.hp)');if(i)i.focus({preventScroll:true})},600);
+ if(history.replaceState)history.replaceState(null,'','#contact')})});
+document.querySelectorAll('form.f[data-ajax]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+ var st=f.querySelector('.fstatus'),btn=f.querySelector('button[type=submit]'),fd=new FormData(f),o={};fd.forEach(function(v,k){o[k]=v});
+ if(o._honey)return;st.className='fstatus';btn.disabled=true;var old=btn.textContent;btn.textContent='Sending…';
+ var lines=[];for(var k in o){if(k.charAt(0)!=='_'&&o[k])lines.push(k+': '+o[k])}
+ var mail='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('AXIOM site request')+'&body='+encodeURIComponent(lines.join('\n'));
+ var fail=function(){st.className='fstatus err';st.innerHTML='That didn&#39;t go through. <a href="'+mail+'">Tap here to send it by email instead</a>, or call or text me.';btn.disabled=false;btn.textContent=old};
+ fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
+ .then(function(r){return r.json()}).then(function(j){if(String(j.success)==='true'){st.className='fstatus ok';
+  st.textContent='Got it! I’ll build your preview and email you a private link, usually within the hour. You only pay if you love it.';
+  f.querySelectorAll('input:not([type=hidden]),textarea').forEach(function(i){if(i.type!=='radio')i.value=''});btn.textContent='Sent';
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'form-sent',event:true})}else{fail()}}).catch(fail)})});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/tanner-technologies/sw.js').catch(function(){});
 })();
 </script></body></html>
