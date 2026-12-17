@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Giles;Tanner;;;
+FN:Tanner Giles
+ORG:Tanner Technologies
+TITLE:Website designer
+TEL;TYPE=CELL,VOICE:+12605644310
+EMAIL;TYPE=INTERNET:tannertech1111@gmail.com
+URL:https://tannertech1111-tech.github.io/tanner-technologies/
+ADR;TYPE=WORK:;;206 Scott Street;Kendallville;IN;46755;US
+NOTE:Websites for local businesses. $500 to build\, paid only when you love it.
+END:VCARD
